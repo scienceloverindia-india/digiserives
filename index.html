@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dukaan Digital — Aapki Dukaan, Online Duniya Mein</title>
+<meta name="description" content="Sirf ₹2,000 mein professional business website — WhatsApp integration, SEO aur maintenance ke saath.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2A4A;
+    --ink-soft:#2E4066;
+    --paper:#F7F5F0;
+    --paper-dim:#EFEBE2;
+    --marigold:#F5A623;
+    --marigold-dark:#D88C0F;
+    --green:#2F855A;
+    --slate:#4A5568;
+    --white:#FFFFFF;
+    --line:rgba(27,42,74,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  :focus-visible{outline:3px solid var(--marigold);outline-offset:2px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(247,245,240,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:1120px;margin:0 auto;
+  }
+  .brand{font-size:1.3rem;font-weight:700;display:flex;align-items:center;gap:8px;}
+  .brand .dot{width:10px;height:10px;background:var(--marigold);border-radius:2px;display:inline-block;transform:rotate(45deg);}
+  .nav-links{display:flex;gap:32px;font-weight:500;font-size:0.95rem;}
+  .nav-links a{opacity:0.75;transition:opacity 0.2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    background:var(--ink);color:var(--white);
+    padding:10px 20px;border-radius:6px;font-weight:600;font-size:0.9rem;
+    transition:background 0.2s;
+  }
+  .nav-cta:hover{background:var(--ink-soft);}
+  .menu-toggle{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--ink);}
+
+  @media(max-width:820px){
+    .nav-links{
+      position:fixed;top:64px;left:0;right:0;
+      background:var(--paper);border-bottom:1px solid var(--line);
+      flex-direction:column;padding:20px 24px;gap:18px;
+      transform:translateY(-150%);transition:transform 0.25s ease;
+    }
+    .nav-links.open{transform:translateY(0);}
+    .menu-toggle{display:block;}
+    .nav-cta{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:72px 0 56px;
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;
+  }
+  @media(max-width:900px){.hero{grid-template-columns:1fr;padding:40px 0;}}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:0.8rem;font-weight:600;
+    color:var(--green);background:rgba(47,133,90,0.1);
+    padding:6px 12px;border-radius:20px;margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem,4.5vw,3.4rem);font-weight:700;line-height:1.12;
+    letter-spacing:-0.01em;margin-bottom:20px;
+  }
+  .hero h1 em{font-style:normal;color:var(--marigold-dark);position:relative;}
+  .hero p.lead{font-size:1.1rem;color:var(--slate);max-width:520px;margin-bottom:32px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;border-radius:8px;font-weight:600;font-size:0.98rem;
+    transition:transform 0.15s ease,box-shadow 0.15s ease;border:none;cursor:pointer;
+  }
+  .btn-primary{background:var(--marigold);color:var(--ink);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(245,166,35,0.35);}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* Receipt hero card */
+  .receipt{
+    background:var(--white);
+    border-radius:4px;
+    padding:28px 26px 34px;
+    box-shadow:0 24px 48px -18px rgba(27,42,74,0.28);
+    position:relative;
+    transform:rotate(2deg);
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .receipt::before,.receipt::after{
+    content:"";position:absolute;left:0;right:0;height:14px;
+    background:
+      radial-gradient(circle at 10px 0, transparent 7px, var(--paper) 7.5px) top left/20px 14px repeat-x;
+  }
+  .receipt::before{top:-1px;}
+  .receipt::after{bottom:-1px;transform:rotate(180deg);}
+  .receipt-head{text-align:center;border-bottom:1px dashed var(--line);padding-bottom:14px;margin-bottom:14px;}
+  .receipt-head .biz{font-weight:700;font-size:1.05rem;letter-spacing:0.03em;}
+  .receipt-head .sub{font-size:0.72rem;color:var(--slate);margin-top:4px;}
+  .receipt-row{display:flex;justify-content:space-between;font-size:0.88rem;padding:5px 0;}
+  .receipt-row.strike{color:var(--slate);}
+  .receipt-row.strike span:last-child{text-decoration:line-through;}
+  .receipt-row.final{
+    border-top:1px dashed var(--line);margin-top:8px;padding-top:12px;
+    font-weight:700;font-size:1rem;color:var(--ink);
+  }
+  .stamp{
+    position:absolute;top:38%;right:-14px;
+    background:var(--green);color:#fff;
+    padding:8px 14px;border-radius:50%;
+    font-weight:700;font-size:0.72rem;text-align:center;line-height:1.15;
+    transform:rotate(-14deg);box-shadow:0 6px 14px rgba(47,133,90,0.4);
+    width:78px;height:78px;display:flex;align-items:center;justify-content:center;
+    border:2px dashed rgba(255,255,255,0.6);
+  }
+  @media(max-width:900px){.receipt{transform:rotate(0);max-width:360px;margin:0 auto;}.stamp{right:-8px;}}
+
+  /* ---------- SECTION HEADS ---------- */
+  section{padding:80px 0;}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:600;
+    color:var(--marigold-dark);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;display:block;
+  }
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700;letter-spacing:-0.01em;}
+  .section-head p{color:var(--slate);margin-top:12px;font-size:1.02rem;}
+  .section-alt{background:var(--white);}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  @media(max-width:940px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.services-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:var(--white);border:1px solid var(--line);border-radius:10px;
+    padding:26px 22px;transition:border-color 0.2s,transform 0.2s;
+  }
+  .service-card:hover{border-color:var(--marigold);transform:translateY(-4px);}
+  .service-num{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--marigold-dark);font-weight:700;margin-bottom:14px;}
+  .service-card h3{font-size:1.08rem;font-weight:600;margin-bottom:8px;}
+  .service-card p{font-size:0.9rem;color:var(--slate);}
+
+  /* ---------- PRICING (receipt cards) ---------- */
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media(max-width:900px){.pricing-grid{grid-template-columns:1fr;max-width:400px;margin:0 auto;}}
+  .price-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:6px;
+    padding:0 0 26px;position:relative;overflow:hidden;
+  }
+  .price-card.featured{border-color:var(--marigold);box-shadow:0 20px 40px -20px rgba(245,166,35,0.4);}
+  .price-card .ribbon{
+    background:var(--marigold);color:var(--ink);font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;font-weight:700;text-align:center;padding:6px;letter-spacing:0.05em;
+  }
+  .price-top{padding:26px 26px 18px;border-bottom:1px dashed var(--line);}
+  .price-top .plan-name{font-weight:700;font-size:1.1rem;margin-bottom:6px;}
+  .price-top .price{font-family:'IBM Plex Mono',monospace;font-size:2rem;font-weight:700;color:var(--ink);}
+  .price-top .price span{font-size:0.95rem;font-weight:500;color:var(--slate);}
+  .price-top .market{font-size:0.8rem;color:var(--slate);text-decoration:line-through;margin-top:4px;}
+  .price-items{list-style:none;padding:20px 26px 0;font-size:0.9rem;}
+  .price-items li{display:flex;gap:10px;padding:7px 0;color:var(--ink-soft);}
+  .price-items li::before{content:"✓";color:var(--green);font-weight:700;}
+  .price-card .btn{margin:20px 26px 0;width:calc(100% - 52px);justify-content:center;}
+
+  /* ---------- PORTFOLIO ---------- */
+  .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media(max-width:900px){.portfolio-grid{grid-template-columns:1fr;}}
+  .portfolio-card{
+    background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  }
+  .portfolio-shot{
+    height:150px;display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;color:var(--white);font-weight:600;font-size:0.85rem;
+    position:relative;
+  }
+  .portfolio-shot span{background:rgba(0,0,0,0.2);padding:4px 10px;border-radius:4px;}
+  .portfolio-info{padding:18px 20px;}
+  .portfolio-info h3{font-size:1rem;font-weight:600;margin-bottom:4px;}
+  .portfolio-info p{font-size:0.85rem;color:var(--slate);}
+  .portfolio-note{
+    margin-top:28px;padding:16px 20px;background:rgba(245,166,35,0.08);
+    border:1px dashed var(--marigold-dark);border-radius:8px;font-size:0.88rem;color:var(--ink-soft);
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+  @media(max-width:900px){.contact-wrap{grid-template-columns:1fr;}}
+  .contact-info .item{display:flex;gap:14px;margin-bottom:22px;align-items:flex-start;}
+  .contact-info .icon{
+    width:40px;height:40px;border-radius:8px;background:var(--ink);color:var(--white);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;
+  }
+  .contact-info h3{font-size:0.95rem;font-weight:600;margin-bottom:2px;}
+  .contact-info p{font-size:0.88rem;color:var(--slate);}
+  form{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:28px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;}
+  .field input,.field textarea{
+    width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:6px;
+    font-family:'Inter',sans-serif;font-size:0.92rem;background:var(--white);color:var(--ink);
+  }
+  .field input:focus,.field textarea:focus{border-color:var(--marigold-dark);outline:none;}
+  .field textarea{resize:vertical;min-height:90px;}
+  form .btn{width:100%;justify-content:center;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:rgba(255,255,255,0.7);padding:36px 0;}
+  .footer-wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .footer-wrap .brand{color:var(--white);font-size:1.05rem;}
+  footer .small{font-size:0.82rem;}
+
+  /* ---------- WHATSAPP FLOAT ---------- */
+  .wa-float{
+    position:fixed;bottom:22px;right:22px;z-index:200;
+    background:var(--green);color:#fff;width:58px;height:58px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:1.6rem;
+    box-shadow:0 10px 24px rgba(47,133,90,0.45);
+    transition:transform 0.2s;
+  }
+  .wa-float:hover{transform:scale(1.08);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="brand"><span class="dot"></span>Dukaan Digital</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu kholen">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Free Baat Karein</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div>
+      <span class="eyebrow">● Naye vendors ke liye limited offer</span>
+      <h1>Aapki dukaan ke liye website, <em>₹10,000 ki jagah sirf ₹2,000</em> mein.</h1>
+      <p class="lead">Website banao, WhatsApp aur Instagram se judwao, Google pe dikho — sab kuch ek hi jagah, bina lambi wait aur bina bhaari bill ke.</p>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn btn-primary">Pricing Dekhein</a>
+        <a href="#contact" class="btn btn-ghost">WhatsApp Pe Poochein</a>
+      </div>
+    </div>
+    <div>
+      <div class="receipt">
+        <div class="stamp">बचत<br>₹8000+</div>
+        <div class="receipt-head">
+          <div class="biz">DUKAAN DIGITAL</div>
+          <div class="sub">Website Estimate</div>
+        </div>
+        <div class="receipt-row strike"><span>Market Agency Rate</span><span>₹10,000</span></div>
+        <div class="receipt-row"><span>Website Design</span><span>✓</span></div>
+        <div class="receipt-row"><span>WhatsApp Integration</span><span>✓</span></div>
+        <div class="receipt-row"><span>Google Listing (SEO)</span><span>✓</span></div>
+        <div class="receipt-row final"><span>Dukaan Digital Rate</span><span>₹2,000</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Services</span>
+        <h2>Ek hi jagah, poora online setup</h2>
+        <p>Har service alag se nahi — aapke business ke liye poora digital package, seedha samjho seedha kaam.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-num">01</div>
+          <h3>Business Website</h3>
+          <p>Mobile-friendly website jisme aapke products, services aur price list saaf dikhein.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-num">02</div>
+          <h3>WhatsApp aur Instagram Judwana</h3>
+          <p>Website se seedha WhatsApp chat aur Instagram page tak customer ko pahunchayein.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-num">03</div>
+          <h3>Google Listing aur SEO</h3>
+          <p>Aapki dukaan Google search mein aur Maps pe dikhna shuru ho, naye customers khud aayein.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-num">04</div>
+          <h3>Maintenance aur Updates</h3>
+          <p>Naya product jodwana ho ya price badalni ho — hum website update karte rehte hain.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Pricing</span>
+        <h2>Seedha, saaf pricing — chhupi hui koi cost nahi</h2>
+        <p>Apne business ke size ke hisaab se plan chunein. Sabhi plans mein website hosting aur basic support shaamil hai.</p>
+      </div>
+      <div class="pricing-grid">
+
+        <div class="price-card">
+          <div class="price-top">
+            <div class="plan-name">Starter</div>
+            <div class="market">Market rate: ₹8,000</div>
+            <div class="price mono">₹2,000</div>
+          </div>
+          <ul class="price-items">
+            <li>1-page business website</li>
+            <li>WhatsApp contact button</li>
+            <li>Mobile-friendly design</li>
+            <li>7 din mein delivery</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost">Yeh Plan Chunein</a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="ribbon">SABSE ZYADA PASAND</div>
+          <div class="price-top">
+            <div class="plan-name">Growth</div>
+            <div class="market">Market rate: ₹12,000</div>
+            <div class="price mono">₹5,000</div>
+          </div>
+          <ul class="price-items">
+            <li>Multi-page website (Home, Services, Contact)</li>
+            <li>WhatsApp + Instagram integration</li>
+            <li>Google Business listing setup</li>
+            <li>3 mahine free maintenance</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Yeh Plan Chunein</a>
+        </div>
+
+        <div class="price-card">
+          <div class="price-top">
+            <div class="plan-name">Pro</div>
+            <div class="market">Market rate: ₹15,000+</div>
+            <div class="price mono">₹10,000</div>
+          </div>
+          <ul class="price-items">
+            <li>Full website + product catalog</li>
+            <li>WhatsApp, Instagram, SEO — sab kuch</li>
+            <li>Basic Google Ads setup guidance</li>
+            <li>12 mahine maintenance aur updates</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost">Yeh Plan Chunein</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Portfolio</span>
+        <h2>Kaisi dikhegi aapki website</h2>
+        <p>Yeh sample designs hain — aapki final website aapke business, colors aur products ke hisaab se customize hogi.</p>
+      </div>
+      <div class="portfolio-grid">
+        <div class="portfolio-card">
+          <div class="portfolio-shot" style="background:linear-gradient(135deg,#1B2A4A,#2E4066);"><span>Kirana Store Sample</span></div>
+          <div class="portfolio-info"><h3>Local Kirana Store</h3><p>Product list + WhatsApp order button</p></div>
+        </div>
+        <div class="portfolio-card">
+          <div class="portfolio-shot" style="background:linear-gradient(135deg,#D88C0F,#F5A623);"><span>Boutique Sample</span></div>
+          <div class="portfolio-info"><h3>Fashion Boutique</h3><p>Instagram feed + catalog gallery</p></div>
+        </div>
+        <div class="portfolio-card">
+          <div class="portfolio-shot" style="background:linear-gradient(135deg,#2F855A,#3fa876);"><span>Service Sample</span></div>
+          <div class="portfolio-info"><h3>Home Service Provider</h3><p>Booking form + Google reviews</p></div>
+        </div>
+      </div>
+      <div class="portfolio-note">
+        Naye hain isliye abhi yeh sample templates hain — jaise-jaise real clients ke liye websites banengi, yahan unke live examples add honge.
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact-wrap">
+      <div class="contact-info">
+        <span class="tag" style="display:block;margin-bottom:14px;">Contact</span>
+        <h2 style="font-size:1.8rem;font-weight:700;margin-bottom:20px;">Apni website ke liye baat shuru karein</h2>
+        <div class="item">
+          <div class="icon">💬</div>
+          <div><h3>WhatsApp</h3><p>Sabse fast reply — button dabayein aur seedha chat karein.</p></div>
+        </div>
+        <div class="item">
+          <div class="icon">✉️</div>
+          <div><h3>Email</h3><p>sciencelover08@gmail.com</p></div>
+        </div>
+        <div class="item">
+          <div class="icon">⏱️</div>
+          <div><h3>Delivery Time</h3><p>Zyadatar websites 5–7 din mein ready ho jaati hain.</p></div>
+        </div>
+        <a href="https://wa.me/919079622532?text=Namaste%2C%20mujhe%20apne%20business%20ke%20liye%20website%20chahiye" class="btn btn-primary" style="margin-top:12px;">WhatsApp Pe Message Karein</a>
+      </div>
+      <form onsubmit="return false;">
+        <div class="field">
+          <label for="name">Aapka Naam</label>
+          <input id="name" type="text" placeholder="Jaise: Rajesh Kumar" required>
+        </div>
+        <div class="field">
+          <label for="business">Business Ka Naam</label>
+          <input id="business" type="text" placeholder="Jaise: Sharma Kirana Store" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone / WhatsApp Number</label>
+          <input id="phone" type="tel" placeholder="10-digit number" required>
+        </div>
+        <div class="field">
+          <label for="msg">Aapko kya chahiye?</label>
+          <textarea id="msg" placeholder="Jaise: Mujhe website ke saath WhatsApp integration chahiye"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" onclick="sendToWhatsApp()">Details Bhejein</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-wrap">
+    <span class="brand">Dukaan Digital</span>
+    <span class="small">© 2026 Dukaan Digital. Aapki dukaan, online duniya mein.</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/919079622532" class="wa-float" aria-label="WhatsApp par message karein">💬</a>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  function sendToWhatsApp(){
+    const name = document.getElementById('name').value;
+    const business = document.getElementById('business').value;
+    const phone = document.getElementById('phone').value;
+    const msg = document.getElementById('msg').value;
+    if(!name || !business || !phone) return;
+    const text = `Namaste, mera naam ${name} hai. Business: ${business}. Phone: ${phone}. Requirement: ${msg || 'Website chahiye'}`;
+    window.open(`https://wa.me/919079622532?text=${encodeURIComponent(text)}`, '_blank');
+  }
+</script>
+
+</body>
+</html>
